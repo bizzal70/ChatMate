@@ -1,0 +1,8 @@
+<Bindings>
+	<Binding name="CHATMATE_COPY" header="CHATMATE" category="ADDONS">
+		ChatMate_Copy()
+	</Binding>
+	<Binding name="CHATMATE_OPTIONS" category="ADDONS">
+		ChatMate_ToggleOptions()
+	</Binding>
+</Bindings>

@@ -1,0 +1,11 @@
+# ChatMate
+
+## 0.1.0
+
+- **Copy chat:** `/chatmate copy` (or `/cm copy`), a key binding, or the small "Copy" button above the chat window opens the chat tab you're looking at as plain text: select it and press Ctrl+C. Next tab shows another tab.
+- **Clickable web links:** web addresses in chat turn blue. Click one for a box with the address ready to copy (the game can't open a browser); Shift+click puts it in your chat box.
+- **Shorter channel names:** `[1. General - Elwynn Forest]` becomes `[1. General]`. Can be turned off.
+- **Timestamps:** one row sets the game's own chat timestamps: Off, 12-hour or 24-hour.
+- **Chat kept across /reload and logging in:** the last 100 lines of each chat tab come back greyed at the top, above a line saying they're from before. Whispers too, unless you turn that off; Battle.net whispers never.
+- Lines the game hides from addons in fights and instances are always left exactly as they are.
+- With a controller: B closes ChatMate's windows, the D-pad moves between their buttons, and Y presses Select all.
