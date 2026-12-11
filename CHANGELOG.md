@@ -1,5 +1,9 @@
 # ChatMate
 
+## 0.1.1
+
+- First release on CurseForge, as "ChatMate Forever" (the name "ChatMate" was taken there). The addon folder and `/chatmate` are unchanged.
+
 ## 0.1.0
 
 - **Copy chat:** `/chatmate copy` (or `/cm copy`), a key binding, or the small "Copy" button above the chat window opens the chat tab you're looking at as plain text: select it and press Ctrl+C. Next tab shows another tab.
