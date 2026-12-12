@@ -174,21 +174,29 @@ function ns.ShortChannel(name, mode)
     return short or name
 end
 
--- The game works out which channel a line belongs to partly by the length
--- of this name: it must stay longer than every channel name the chat tab
--- has joined ("General", "Trade"...), or the tab drops the line. The short
--- name is only used when that holds; otherwise the game's own name stays.
-function ns.SafeChannelName(chatFrame, original, short)
+-- The game matches a line to a channel the chat tab has joined ("General",
+-- "LocalDefense"...) by the channel's number or name, and only when the
+-- line's channel name is longer than that channel's. So the short name must
+-- be longer than the joined channel it belongs to, or the tab drops the
+-- line. The other joined channels don't matter (0.1.1 and before compared
+-- with all of them, and "1. General" is shorter than "LocalDefense").
+-- zoneID and base are the event's own (arg7, arg9): the zone channel's
+-- number, and the name without the "1. ".
+function ns.SafeChannelName(chatFrame, original, short, zoneID, base)
     if short == original then return original end
-    local longest = 0
     local list = type(chatFrame) == "table" and rawget(chatFrame, "channelList")
-    if type(list) == "table" then
-        for _, value in pairs(list) do
-            if type(value) == "string" and not ns.Secret(value) and #value > longest then longest = #value end
+    local zones = type(chatFrame) == "table" and rawget(chatFrame, "zoneChannelList")
+    if type(list) ~= "table" then return short end
+    if ns.Secret(zoneID) or type(zoneID) ~= "number" then zoneID = 0 end
+    if ns.Secret(base) or type(base) ~= "string" then base = original:gsub("^%d+%.%s*", "") end
+    for index, value in pairs(list) do
+        if type(value) == "string" and not ns.Secret(value) and #short <= #value then
+            local zone = type(zones) == "table" and zones[index] or nil
+            local same = zoneID > 0 and not ns.Secret(zone) and zone == zoneID
+            if same or value:upper() == base:upper() then return original end
         end
     end
-    if #short > longest then return short end
-    return original
+    return short
 end
 
 --------------------------------------------------------------------------
@@ -224,7 +232,7 @@ function ns.Filter(chatFrame, event, message, ...)
     if event == "CHAT_MSG_CHANNEL" and db.channelNames ~= "off" then
         local channel = rest[3]
         if type(channel) == "string" and not ns.Secret(channel) then
-            local short = ns.SafeChannelName(chatFrame, channel, ns.ShortChannel(channel, db.channelNames))
+            local short = ns.SafeChannelName(chatFrame, channel, ns.ShortChannel(channel, db.channelNames), rest[6], rest[8])
             if short ~= channel then rest[3], changed = short, true end
         end
     end

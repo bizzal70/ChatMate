@@ -2,7 +2,7 @@
 ## Title: ChatMate
 ## Notes: Chat helpers: copy chat as text, clickable web links, shorter channel names, timestamps, and chat that is still there after a /reload or logging in again. Type /chatmate.
 ## Author: bizzal70
-## Version: 0.1.1
+## Version: 0.1.2
 ## SavedVariables: ChatMateDB
 ## SavedVariablesPerCharacter: ChatMateCharDB
 ## IconTexture: Interface\Icons\Ability_Warrior_BattleShout

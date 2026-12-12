@@ -139,8 +139,12 @@ check(ns.ShortChannel("1. General - Elwynn Forest", "short") == "1. General", "S
 check(ns.ShortChannel("2. Trade - City", "short") == "2. Trade", "and from Trade")
 check(ns.ShortChannel("5. MyGuildAlts", "short") == "5. MyGuildAlts", "a custom channel without a zone stays as it is")
 check(ns.ShortChannel("1. General - Elwynn Forest", "off") == "1. General - Elwynn Forest", "Off leaves the game's own name")
-chat1.channelList = { "General", "Trade" }
-check(ns.SafeChannelName(chat1, "1. General - Elwynn Forest", "1. General") == "1. General", "the short name is used when it is longer than every joined channel's name")
+chat1.channelList = { "General", "Trade", "LocalDefense", "LookingForGroup" }
+chat1.zoneChannelList = { 1, 2, 22, 26 }
+check(ns.SafeChannelName(chat1, "1. General - Elwynn Forest", "1. General") == "1. General", "the short name is used, however long the other joined channels' names are")
+check(ns.SafeChannelName(chat1, "1. General - Elwynn Forest", "1. General", 1, "General - Elwynn Forest") == "1. General", "also with the event's own channel number and name")
+check(ns.SafeChannelName({ channelList = { "Allgemeine Dinge" }, zoneChannelList = { 1 } }, "1. General - Elwynn Forest", "1. General", 1, "General - Elwynn Forest") == "1. General - Elwynn Forest",
+    "a channel matched by its number with a longer name keeps the game's own")
 chat3.channelList = { "General - Elwynn Forest" }
 check(ns.SafeChannelName(chat3, "1. General - Elwynn Forest", "1. General") == "1. General - Elwynn Forest",
     "otherwise the game's own name stays, so the tab never drops the line")
@@ -400,4 +404,4 @@ check(PRINTED[mark + 1]:find("No errors noted", 1, true), "/chatmate errors goes
 
 -- A texture path in Lua needs doubled backslashes; the TOC's single ones are right.
 local toc = io.open(ADDON_DIR .. "/ChatMate.toc"):read("*a")
-check(toc:find("## Interface: 16001", 1, true) and toc:find("## Version: 0.1.1", 1, true) and toc:find("## X-Curse-Project-ID: 1866741", 1, true), "the TOC is for Forever, version 0.1.1, with its CurseForge project")
+check(toc:find("## Interface: 16001", 1, true) and toc:find("## Version: 0.1.2", 1, true) and toc:find("## X-Curse-Project-ID: 1866741", 1, true), "the TOC is for Forever, version 0.1.2, with its CurseForge project")

@@ -1,5 +1,9 @@
 # ChatMate
 
+## 0.1.2
+
+- Fixed: shorter channel names now work. `[1. General - Elwynn Forest]` shows as `[1. General]`. Before, having a channel with a longer name (LocalDefense) joined kept every name long.
+
 ## 0.1.1
 
 - First release on CurseForge, as "ChatMate Forever" (the name "ChatMate" was taken there). The addon folder and `/chatmate` are unchanged.
