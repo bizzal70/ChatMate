@@ -404,4 +404,4 @@ check(PRINTED[mark + 1]:find("No errors noted", 1, true), "/chatmate errors goes
 
 -- A texture path in Lua needs doubled backslashes; the TOC's single ones are right.
 local toc = io.open(ADDON_DIR .. "/ChatMate.toc"):read("*a")
-check(toc:find("## Interface: 16001", 1, true) and toc:find("## Version: 0.1.2", 1, true) and toc:find("## X-Curse-Project-ID: 1866741", 1, true), "the TOC is for Forever, version 0.1.2, with its CurseForge project")
+check(toc:find("## Interface: 16001", 1, true) and toc:find("## Version: 0.1.3", 1, true) and toc:find("## X-Curse-Project-ID: 1866741", 1, true), "the TOC is for Forever, version 0.1.3, with its CurseForge project")

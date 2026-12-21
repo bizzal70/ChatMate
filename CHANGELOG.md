@@ -1,5 +1,9 @@
 # ChatMate
 
+## 0.1.3
+
+- **B, A, X and Y no longer stop working after you close a window by touching the screen.** Back on the controller, the closed window still held them.
+
 ## 0.1.2
 
 - Fixed: shorter channel names now work. `[1. General - Elwynn Forest]` shows as `[1. General]`. Before, having a channel with a longer name (LocalDefense) joined kept every name long.
