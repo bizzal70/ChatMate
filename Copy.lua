@@ -36,7 +36,7 @@ end
 -- A one-line tip under the mouse, or as the controller's cursor arrives.
 function ns.ShowTip(owner)
     if not owner.tip then return end
-    GameTooltip:SetOwner(owner, "ANCHOR_RIGHT")
+    if not ns.PadHints.Own(owner, "ANCHOR_RIGHT") then return end
     GameTooltip:AddLine(owner.tipTitle or "ChatMate")
     GameTooltip:AddLine(owner.tip, 1, 1, 1, true)
     GameTooltip:Show()

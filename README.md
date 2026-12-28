@@ -40,6 +40,8 @@ With the game's controller menus on, a line under the window says what each butt
 
 With a game controller, the **B** button closes ChatMate's windows, like their X and Escape do, and the D-pad moves between their buttons. **Y** presses **Select all** in the copy window. When a fight starts, B and Y go straight back to their usual jobs.
 
+With a controller, tooltips keep off the window: beside it where there is room. Where there isn't, the button hints say **X Details**; X shows the tooltip under or over the row you're on, and X again puts it away.
+
 ## Known limits
 
 - Web links and shorter channel names apply to new lines, not to chat that was already there.
