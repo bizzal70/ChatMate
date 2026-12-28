@@ -36,6 +36,8 @@ The options also say how much chat was kept last time. Hover a row, or move the 
 
 ## Controller
 
+With the game's controller menus on, a line under the window says what each button does right now, with pictures that match your controller (Xbox, PlayStation or Nintendo).
+
 With a game controller, the **B** button closes ChatMate's windows, like their X and Escape do, and the D-pad moves between their buttons. **Y** presses **Select all** in the copy window. When a fight starts, B and Y go straight back to their usual jobs.
 
 ## Known limits
