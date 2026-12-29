@@ -428,4 +428,31 @@ check(PRINTED[mark + 1]:find("No errors noted", 1, true), "/chatmate errors goes
 
 -- A texture path in Lua needs doubled backslashes; the TOC's single ones are right.
 local toc = io.open(ADDON_DIR .. "/ChatMate.toc"):read("*a")
-check(toc:find("## Interface: 16001", 1, true) and toc:find("## Version: 0.4.0", 1, true) and toc:find("## X-Curse-Project-ID: 1866741", 1, true), "the TOC is for Forever, version 0.4.0, with its CurseForge project")
+check(toc:find("## Interface: 16001", 1, true) and toc:find("## Version: 0.4.1", 1, true) and toc:find("## X-Curse-Project-ID: 1866741", 1, true), "the TOC is for Forever, version 0.4.1, with its CurseForge project")
+
+-- What a controller can't do is said, with what to do instead.
+do
+    local was = ns.PadHints.PadUI
+    local function Pad(on) ns.PadHints.PadUI = function() return on end end
+    ns.ShowURL("https://example.com")
+    local url
+    for _, f in ipairs(Frames and Frames() or {}) do if f.__name == "ChatMateURL" then url = f end end
+    url = url or _G.ChatMateURL
+    local chosen = 0
+    url.how = url.how
+    Pad(true); ns.ShowURL("https://example.com")
+    check(url.how:GetText():find("takes a keyboard", 1, true) and url:IsShown(), "controller: a web address says copying takes a keyboard")
+    Pad(false); ns.ShowURL("https://example.com")
+    check(url.how:GetText():find("Press Ctrl+C", 1, true), "mouse: a web address as before")
+    url:Hide()
+    Pad(true); ns.ShowErrorCopy()
+    local copy, focus = _G.ChatMateErrorCopy, 0
+    copy.box.SetFocus = function() focus = focus + 1 end
+    ns.ShowErrorCopy()
+    check(copy.how:GetText():find("takes a keyboard", 1, true) and copy.how:GetText():find("screenshot", 1, true) and focus == 0,
+        "controller: the bug report page says copying takes a keyboard, and doesn't open one over itself")
+    Pad(false); ns.ShowErrorCopy()
+    check(copy.how:GetText():find("Press Ctrl+C", 1, true) and focus == 1, "mouse: the bug report page as before")
+    copy:Hide()
+    ns.PadHints.PadUI = was
+end

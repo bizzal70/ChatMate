@@ -1,5 +1,10 @@
 # ChatMate
 
+## 0.4.1
+
+- **With a controller, it says what needs a keyboard, and why.** Copying a web address or your chat takes Ctrl+C, which a controller doesn't have, so the page says so and what you can do instead. The on-screen keyboard no longer opens over a web address by itself.
+- The page with errors for a bug report says the same, and that a screenshot of it helps just as much.
+
 ## 0.4.0
 
 - **New: How to use.** One short page with pictures: web links, copying chat, chat that is still there after a /reload, and timestamps. New players see it once, the first time they open the options. Everyone can open it with **How to use** at the top of the options, or `/chatmate how`.

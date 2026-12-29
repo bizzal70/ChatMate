@@ -178,7 +178,9 @@ local function FillCopy(id)
     if count == 0 then
         info = "This tab has no chat to copy yet."
     else
-        info = ("The last %d line%s. Select some and press Ctrl+C, or Select all first."):format(count, count == 1 and "" or "s")
+        info = ("The last %d line%s. "):format(count, count == 1 and "" or "s")
+            .. (ns.PadHints.PadUI() and "Reading them works here, but copying takes a keyboard: a controller has no Ctrl+C."
+            or "Select some and press Ctrl+C, or Select all first.")
     end
     if hidden > 0 then
         info = info .. (" %d line%s the game keeps hidden (in a fight or instance) %s left out."):format(hidden,
@@ -264,7 +266,7 @@ local function CreateURLBox()
     how:SetPoint("TOPLEFT", 14, -38)
     how:SetPoint("RIGHT", -14, 0)
     how:SetJustifyH("LEFT")
-    how:SetText("The game can't open web pages. Press Ctrl+C to copy the address, then paste it into your web browser.")
+    urlBox.how = how
     local back = CreateFrame("Frame", nil, urlBox)
     back:SetPoint("TOPLEFT", 14, -68)
     back:SetPoint("BOTTOMRIGHT", -14, 14)
@@ -291,7 +293,14 @@ function ns.ShowURL(url)
     if not urlBox then CreateURLBox() end
     currentURL = url
     urlBox.edit:SetText(ForEditBox(url))
+    -- With a controller the address isn't chosen by itself: that would
+    -- bring up the on-screen keyboard over it.
+    local pad = ns.PadHints.PadUI()
+    urlBox.how:SetText("The game can't open web pages. " .. (pad
+        and "Copying the address takes a keyboard: a controller has no Ctrl+C. You can type it into your phone instead."
+        or "Press Ctrl+C to copy the address, then paste it into your web browser."))
     urlBox:Show()
+    if pad then return end
     urlBox.edit:SetFocus()
     urlBox.edit:HighlightText()
 end
