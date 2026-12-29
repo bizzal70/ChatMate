@@ -381,6 +381,8 @@ SlashCmdList.CHATMATE = function(msg)
     local command = (msg or ""):lower():match("^%s*(%S*)")
     if command == "" or command == "options" then
         ns.ToggleOptions()
+    elseif command == "how" or command == "howto" then
+        ns.ShowHowTo(ns.OptionsShown() and ChatMateOptions or nil)
     elseif command == "copy" then
         ns.ShowCopy()
     elseif command == "help" or command == "?" then
@@ -421,7 +423,7 @@ frame:SetScript("OnEvent", function(self, event, loaded)
         return
     end
     if loaded ~= addonName then return end
-    ChatMateDB = type(ChatMateDB) == "table" and ChatMateDB or {}
+    if type(ChatMateDB) ~= "table" then ChatMateDB = { howToDue = true } end    -- "How to use", once (HowTo.lua)
     for key, value in pairs(defaults) do
         if ChatMateDB[key] == nil then ChatMateDB[key] = value end
     end

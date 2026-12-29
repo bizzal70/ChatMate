@@ -103,7 +103,7 @@ ns.OPTION_ROWS = {
     { checkbox = true, key = "history", title = "Keep chat",
       text = function() return "Keep chat after /reload and logging in" end,
       click = function() ns.db.history = not ns.db.history end,
-      tip = "The last 100 lines of each chat tab are kept for this character and shown greyed at the top next time, above a line saying so. Lines the game hides in fights are never kept." },
+      tip = "The last 100 lines of each chat tab are kept for this character and shown grayed at the top next time, above a line saying so. Lines the game hides in fights are never kept." },
     { checkbox = true, key = "historyWhispers", title = "Keep whispers too",
       text = function() return "Keep whispers too" end,
       click = function() ns.db.historyWhispers = not ns.db.historyWhispers end,
@@ -132,7 +132,7 @@ local function CreateWindow()
         ns.db.optionsPoint = { point, relativePoint, x, y }
     end)
     window:Hide()
-    ns.Fill(window, 0.05, 0.05, 0.06, 0.97)
+    ns.Fill(window, 0.05, 0.05, 0.06, 1)
     ns.Outline(window, 0.55)
     -- Lets Escape close the window.
     tinsert(UISpecialFrames, addonName .. "Options")
@@ -141,6 +141,7 @@ local function CreateWindow()
     local title = window:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
     title:SetPoint("TOPLEFT", 14, -12)
     title:SetText("ChatMate")
+    window.title = title
 
     local close = CreateFrame("Button", nil, window)
     close:SetSize(30, 30)
@@ -152,6 +153,9 @@ local function CreateWindow()
     closeLabel:SetPoint("CENTER")
     closeLabel:SetText("x")
     close:SetScript("OnClick", function() window:Hide() end)
+    window.how = ns.HowToButton(window, "How to use", 92, 24)
+    window.how:SetPoint("RIGHT", close, "LEFT", -4, 0)
+    window.how:SetScript("OnClick", function() ns.ShowHowTo(window) end)
 
     local y = -46
     for _, spec in ipairs(ns.OPTION_ROWS) do
@@ -210,7 +214,9 @@ function ns.FitOptions()
         if width + 4 > widest then widest = math.ceil(width + 4) end
     end
     for _, control in ipairs(controls) do control:SetWidth(widest) end
-    window:SetWidth(math.max(WINDOW_WIDTH, widest + 28))
+    -- Wide enough for the title beside How to use as well.
+    local titleWidth = tonumber((window.title:GetStringWidth())) or 0
+    window:SetWidth(math.ceil(math.max(WINDOW_WIDTH, widest + 28, titleWidth + (tonumber((window.how:GetWidth())) or 92) + 66)))
     return widest
 end
 
@@ -229,11 +235,38 @@ function ns.RefreshOptions()
     ns.FitOptions()
 end
 
+-- The steps "How to use" shows (HowTo.lua): they follow the settings, and
+-- whether a controller is used.
+ns.HOWTO = {
+    title = "How to use ChatMate",
+    back = "To open ChatMate's options: the game's Options > AddOns > ChatMate, or type /chatmate. How to use is at the top.",
+    steps = function()
+        local steps, db, pad = {}, ns.db, ns.PadHints.PadUI()
+        local function Step(icon, head, text)
+            steps[#steps + 1] = { icon = "Interface\\Icons\\" .. icon, head = head, text = text }
+        end
+        if db.links then
+            Step("INV_Misc_Note_01", "Click a web link",
+                "A small box opens with the address. Press Ctrl+C, then paste it into your web browser.")
+        end
+        Step("INV_Misc_Note_06", "Copy your chat", (pad or not db.copyButton)
+            and "Press Copy chat now in ChatMate's options, then Select all. Copying it takes a keyboard: press Ctrl+C."
+            or "Press Copy above the chat window, then Select all and Ctrl+C.")
+        if db.history then
+            Step("INV_Misc_Book_09", "Your chat stays",
+                "After /reload or logging in, the last 100 lines of each chat tab are still there, in gray.")
+        end
+        Step("INV_Misc_PocketWatch_01", "Want the time in front of each line?",
+            "Press Timestamps in ChatMate's options.")
+        return steps
+    end,
+}
+
 function ns.ToggleOptions()
     if not window then CreateWindow() end
     if window:IsShown() then
         window:Hide()
-    else
+    elseif not ns.HowToFirst(window) then
         ns.RefreshOptions()
         window:Show()
         -- Again once the text has been drawn and measured.

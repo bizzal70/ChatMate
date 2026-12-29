@@ -1,5 +1,12 @@
 # ChatMate
 
+## 0.4.0
+
+- **New: How to use.** One short page with pictures: web links, copying chat, chat that is still there after a /reload, and timestamps. New players see it once, the first time they open the options. Everyone can open it with **How to use** at the top of the options, or `/chatmate how`.
+- The options window is solid now, so nothing shows through from behind.
+- **Your controller's own button names everywhere:** PlayStation and Nintendo controllers get their own button names in ChatMate's texts.
+- New file: needs a full restart of the game (not just /reload).
+
 ## 0.3.0
 
 - **With a controller, tooltips no longer cover the window.** With room beside the window, the tooltip sits there. With no room, as on a handheld, the list stays clear and the line of button hints says **X Details**: X shows the tooltip under or over the row you're on, and keeps showing it as you move. X again puts it away. X keeps its usual job when there is nothing to show.
@@ -28,6 +35,6 @@
 - **Clickable web links:** web addresses in chat turn blue. Click one for a box with the address ready to copy (the game can't open a browser); Shift+click puts it in your chat box.
 - **Shorter channel names:** `[1. General - Elwynn Forest]` becomes `[1. General]`. Can be turned off.
 - **Timestamps:** one row sets the game's own chat timestamps: Off, 12-hour or 24-hour.
-- **Chat kept across /reload and logging in:** the last 100 lines of each chat tab come back greyed at the top, above a line saying they're from before. Whispers too, unless you turn that off; Battle.net whispers never.
+- **Chat kept across /reload and logging in:** the last 100 lines of each chat tab come back grayed at the top, above a line saying they're from before. Whispers too, unless you turn that off; Battle.net whispers never.
 - Lines the game hides from addons in fights and instances are always left exactly as they are.
 - With a controller: B closes ChatMate's windows, the D-pad moves between their buttons, and Y presses Select all.

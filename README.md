@@ -4,15 +4,17 @@ Chat helpers for World of Warcraft: Forever (client 1.60.x): copy chat as plain 
 
 ## What it does
 
-- **Copy chat:** opens the chat tab you're looking at (its last 200 lines) as plain text in a window. Select what you want and press Ctrl+C, or press **Select all** first. Colours and icons are taken out; links show as their names (`[Linen Cloth]`), web links as the address. **Next tab** shows another chat tab.
+- **Copy chat:** opens the chat tab you're looking at (its last 200 lines) as plain text in a window. Select what you want and press Ctrl+C, or press **Select all** first. Colors and icons are taken out; links show as their names (`[Linen Cloth]`), web links as the address. **Next tab** shows another chat tab.
 - **Clickable web links:** web addresses in chat (`http://`, `https://`, `www.`) turn blue and clickable. The game can't open a web browser, so a click opens a small box with the address selected: press Ctrl+C and paste it into your browser. Shift+click puts the address in your chat box.
 - **Shorter channel names:** `[1. General - Elwynn Forest]` becomes `[1. General]`.
 - **Timestamps:** a row that sets the game's own chat timestamps (the same setting as Options > Social): Off, 12-hour or 24-hour.
-- **Chat kept across /reload and logging in:** the last 100 lines of each chat tab are kept for each character and shown greyed at the top next time, above a line that says `--- earlier chat above (up to 14:32) ---`. Whispers with other characters are kept too (you can turn that off); Battle.net whispers never are.
+- **Chat kept across /reload and logging in:** the last 100 lines of each chat tab are kept for each character and shown grayed at the top next time, above a line that says `--- earlier chat above (up to 14:32) ---`. Whispers with other characters are kept too (you can turn that off); Battle.net whispers never are.
 
 Lines the game keeps hidden from addons (in some fights and instances) are never changed, copied or kept: ChatMate leaves them exactly as the game shows them.
 
 ## Options
+
+New here? **How to use**, at the top of the options (or `/chatmate how`), is one short page with the few things to know. It shows by itself the first time a new player opens the options.
 
 Type `/chatmate` (or `/cm`, if no other addon has it) to open the options, use the addon's entry in the minimap's addon list, find it in the game's **Options > AddOns**, or set keys for it in Key Bindings (Copy chat, Open options).
 
@@ -36,7 +38,7 @@ The options also say how much chat was kept last time. Hover a row, or move the 
 
 ## Controller
 
-With the game's controller menus on, a line under the window says what each button does right now, with pictures that match your controller (Xbox, PlayStation or Nintendo).
+With the game's controller menus on, a line under the window says what each button does right now, with pictures that match your controller (Xbox, PlayStation or Nintendo). This page uses the Xbox names: on a PlayStation controller A is Cross, B is Circle, X is Square and Y is Triangle, and on a Nintendo one A and B, and X and Y, are the other way around.
 
 With a game controller, the **B** button closes ChatMate's windows, like their X and Escape do, and the D-pad moves between their buttons. **Y** presses **Select all** in the copy window. When a fight starts, B and Y go straight back to their usual jobs.
 
@@ -97,6 +99,6 @@ To also upload to CurseForge and Wago, two things are needed once:
 
 Before each release: raise `## Version:` in `ChatMate.toc` and add the version to `CHANGELOG.md`.
 
-## Licence
+## License
 
 MIT. See `LICENSE`.

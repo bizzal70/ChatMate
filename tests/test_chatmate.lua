@@ -188,13 +188,13 @@ ChatMateDB.errorLog = nil
 -- Plain text for copying
 --------------------------------------------------------------------------
 
-check(ns.PlainText("|cffff0000Red|r words") == "Red words", "colour codes are taken out")
+check(ns.PlainText("|cffff0000Red|r words") == "Red words", "color codes are taken out")
 check(ns.PlainText("|TInterface\\TargetingFrame\\UI-RaidTargetingIcon_1:0|t pull") == " pull", "icons are taken out")
 check(ns.PlainText("[2. Trade] |Hplayer:Bob-Realm:12|h[Bob]|h: wts " .. item) == "[2. Trade] [Bob]: wts [Linen Cloth]",
     "links show as their names")
 check(ns.PlainText(ns.URLLink("https://x.com/a")) == "https://x.com/a", "web links show as the plain address")
 check(ns.PlainText("a || b") == "a | b", "a typed | is kept as one")
-check(ns.PlainText("|cnNORMAL_FONT_COLOR:Named|r colour") == "Named colour", "named colours are taken out")
+check(ns.PlainText("|cnNORMAL_FONT_COLOR:Named|r color") == "Named color", "named colors are taken out")
 check(ns.PlainText("|A:atlas-name:14:14|a ready") == " ready", "atlas pictures are taken out")
 SECRETS["shh"] = true
 check(ns.PlainText("shh") == nil, "a secret line gives no text at all")
@@ -265,7 +265,7 @@ Fire("PLAYER_ENTERING_WORLD", false, true)
 for _, fn in ipairs(AFTERS) do fn() end
 AFTERS = {}
 check(#chat1.lines == 102, "after a reload the kept lines are back, with a divider")
-check(chat1.lines[1][1] == "line 50" and chat1.lines[1][2] == 0.55, "at the top, oldest first, greyed and without their colours")
+check(chat1.lines[1][1] == "line 50" and chat1.lines[1][2] == 0.55, "at the top, oldest first, grayed and without their colors")
 check(chat1.lines[100][1] == "line 150" and chat1.lines[101][1]:find("earlier chat above", 1, true), "the newest just above the divider")
 check(chat1.lines[102][1] == "Welcome back", "and the new chat below it")
 check(chat1.lines[1][8] == ns.MARK_EARLIER and chat1.lines[101][8] == ns.MARK_DIVIDER, "kept lines carry ChatMate's mark")
@@ -342,6 +342,30 @@ ChatMateCopy:Hide()
 -- Options
 --------------------------------------------------------------------------
 
+-- "How to use": first, once, for a new player (HowTo.lua).
+do
+    local page
+    local function Heads() local all = {} for _, s in ipairs(page.steps) do local t = s.head:GetText() if t and t ~= "" then all[#all + 1] = t end end return table.concat(all, " / ") end
+    local function Text(at) return page.steps[at].text:GetText() end
+    local function Close() page:Hide(); page.__scripts.OnHide(page) end      -- the game says so when a window closes
+    local function Pad(on, run) local old = ns.PadHints.PadUI; ns.PadHints.PadUI = function() return on end; run(); ns.PadHints.PadUI = old end
+    check(ns.db.howToDue == true, "how to use: due for a new install")
+    Pad(false, function() SlashCmdList.CHATMATE("") end)
+    page = ns.howToPage
+    check(page and page:IsShown() and not ns.OptionsShown() and not ns.db.howToDue, "how to use: first, before the options")
+    check(Heads() == "Click a web link / Copy your chat / Your chat stays / Want the time in front of each line?", "how to use: its steps: " .. Heads())
+    Close()
+    check(ChatMateOptions:IsShown(), "how to use: Got it goes on to the options")
+    local how = ChatMateOptions.how
+    local function Press() how.__scripts.OnClick(how) end
+    ns.db.links, ns.db.history = false, false
+    Pad(true, function() Press(); check(page.steps[1].text:GetText():find("Copy chat now", 1, true), "how to use: with a controller, where to copy") end)
+    check(Heads() == "Copy your chat / Want the time in front of each line?", "how to use: only what is switched on")
+    ns.db.links, ns.db.history = true, true
+    Close()
+    SlashCmdList.CHATMATE("")
+    check(not ns.OptionsShown() and not page:IsShown(), "how to use: closed, both")
+end
 SlashCmdList.CHATMATE("")
 check(ns.OptionsShown(), "/chatmate opens the options")
 local rows = {}
@@ -404,4 +428,4 @@ check(PRINTED[mark + 1]:find("No errors noted", 1, true), "/chatmate errors goes
 
 -- A texture path in Lua needs doubled backslashes; the TOC's single ones are right.
 local toc = io.open(ADDON_DIR .. "/ChatMate.toc"):read("*a")
-check(toc:find("## Interface: 16001", 1, true) and toc:find("## Version: 0.3.0", 1, true) and toc:find("## X-Curse-Project-ID: 1866741", 1, true), "the TOC is for Forever, version 0.3.0, with its CurseForge project")
+check(toc:find("## Interface: 16001", 1, true) and toc:find("## Version: 0.4.0", 1, true) and toc:find("## X-Curse-Project-ID: 1866741", 1, true), "the TOC is for Forever, version 0.4.0, with its CurseForge project")
