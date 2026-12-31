@@ -1,5 +1,9 @@
 # ChatMate
 
+## 0.4.2
+
+- **Easier to find in the game's addon list:** it now sits under one heading with the other addons, Bizzal's Forever Toolkit.
+
 ## 0.4.1
 
 - **With a controller, it says what needs a keyboard, and why.** Copying a web address or your chat takes Ctrl+C, which a controller doesn't have, so the page says so and what you can do instead. The on-screen keyboard no longer opens over a web address by itself.
